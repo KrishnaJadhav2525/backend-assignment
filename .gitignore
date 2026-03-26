@@ -49,3 +49,4 @@ db_check.js
 # ─── Prisma ──────────────────────────────────────
 prisma/*.db
 prisma/*.db-journal
+generate_commits.sh
