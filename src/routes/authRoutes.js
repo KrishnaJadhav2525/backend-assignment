@@ -1,6 +1,7 @@
 import express from 'express';
-import { register, login, getMe } from '../controllers/authController.js';
+import { register, login, getMe, registerSchema, loginSchema } from '../controllers/authController.js';
 import { protect } from '../middleware/authMiddleware.js';
+import { validate } from '../middleware/validateMiddleware.js';
 
 const router = express.Router();
 
@@ -36,7 +37,7 @@ const router = express.Router();
  *       400:
  *         description: Validation error or User already exists
  */
-router.post('/register', register);
+router.post('/register', validate(registerSchema), register);
 /**
  * @swagger
  * /api/v1/auth/login:
@@ -65,7 +66,7 @@ router.post('/register', register);
  *       401:
  *         description: Invalid email or password
  */
-router.post('/login', login);
+router.post('/login', validate(loginSchema), login);
 /**
  * @swagger
  * /api/v1/auth/me:

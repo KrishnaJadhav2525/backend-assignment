@@ -109,6 +109,33 @@ Once the backend is running, you can view the complete interactive API documenta
 
 ---
 
+## Postman Collection
+A ready-to-use Postman collection is included at `postman/collection.json`.
+
+1. Open Postman and click **Import** → select `postman/collection.json`
+2. Create a new **Environment** and set the variable `baseUrl` to `http://localhost:5000`
+3. Run the **Login** request first — the test script automatically saves `token` and `userId` to your environment
+4. All subsequent requests use `{{token}}` for authentication automatically
+
+---
+
+## Testing
+The project includes a full test suite using **Jest** and **Supertest**.
+
+```bash
+# Run all tests
+npm test
+
+# Watch mode
+npm run test:watch
+```
+
+**Test Coverage:**
+- **Auth:** Register (4 tests), Login (3 tests), Get Me (2 tests)
+- **Tasks:** Create (2 tests), Get paginated + RBAC (2 tests)
+
+---
+
 ## Scalability Note
 *As requested in the project assignment deliverables, here is a brief note on how this application can be scaled in a production environment.*
 

@@ -5,8 +5,11 @@ import {
     getTaskById,
     updateTask,
     deleteTask,
+    createTaskSchema,
+    updateTaskSchema,
 } from '../controllers/taskController.js';
 import { protect, authorizeRoles } from '../middleware/authMiddleware.js';
+import { validate } from '../middleware/validateMiddleware.js';
 
 const router = express.Router();
 
@@ -48,17 +51,30 @@ router.use(protect);
  *       201:
  *         description: Task created successfully
  *   get:
- *     summary: Get all tasks (Admin sees all, User sees their own)
+ *     summary: Get all tasks (Admin sees all; User sees their own). Supports pagination.
  *     tags: [Tasks]
  *     security:
  *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *           default: 1
+ *         description: Page number (default 1)
+ *       - in: query
+ *         name: limit
+ *         schema:
+ *           type: integer
+ *           default: 10
+ *         description: Number of tasks per page (default 10)
  *     responses:
  *       200:
- *         description: Tasks retrieved successfully
+ *         description: Tasks retrieved successfully with pagination metadata
  */
 router
     .route('/')
-    .post(createTask) // USER, ADMIN
+    .post(validate(createTaskSchema), createTask) // USER, ADMIN
     .get(getTasks); // USER (own tasks), ADMIN (all tasks)
 
 /**
@@ -129,7 +145,7 @@ router
 router
     .route('/:id')
     .get(getTaskById) // Owner, ADMIN
-    .put(updateTask) // Owner, ADMIN
+    .put(validate(updateTaskSchema), updateTask) // Owner, ADMIN
     .delete(authorizeRoles('ADMIN'), deleteTask); // ADMIN only
 
 export default router;
